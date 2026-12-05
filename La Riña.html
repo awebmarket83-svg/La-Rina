@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>La Riña</title>
+<script src="https://cdn.lordicon.com/lordicon.js"></script>
+    <link rel="icon" href="logo.ico">
+    
+<style>   
+    canvas, body {
+        margin: 0;
+        overflow: hidden;
+    }
+    body {
+        background: #171b19;
+        touch-action: none;
+        user-select: none;
+    }
+    #mobile-controls {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        display: flex;
+        gap: 10px;
+        z-index: 10;
+        pointer-events: auto;
+    }
+    #mobile-controls button {
+        font-size: 24px;
+        padding: 10px 14px;
+        cursor: pointer;
+        touch-action: none;
+    }
+    #actions {
+        display: flex;
+        gap: 10px;
+    }
+    @media (min-width: 768px) {
+        #mobile-controls {
+            display: none;
+        }
+    }
+    button{
+       border-radius: 30px;
+    color:#f2f4f1;
+    background-color: #2b332e;
+       font-family: Tahoma;
+       font-weight: bold;
+    border: 1px solid #59645c;
+       opacity: 0.5;
+       
+    }
+    .popup {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(25,30,27,0.96);
+    color: #f2f4f1;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+    z-index: 9999;
+}
+.popup.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(10px);
+}
+body::before {
+    content: "Loading!";
+}
+</style>
+<link rel="stylesheet" href="game-theme.css">
+</head>
+<body>
+    <div>
+        <div id="popup" class="popup"></div>
+        <canvas id="c"></canvas>
+<div id="mobile-controls">
+    <button id="left">←</button>
+    <button id="right">→</button>
+<div id="actions">
+        <button id="shield">🛡</button>
+        <button id="punch">👊</button>
+</div>
+</div>
+    </div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

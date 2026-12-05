@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Riña</title>
+<script src="https://cdn.lordicon.com/lordicon.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.ico">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+         body{
+        background:#171b19;
+        color:#f2f4f1;
+    font-family:"Rock Salt",cursive;
+    text-align:center;
+    
+}
+a{
+    color:#f2f4f1
+    
+}
+.d1{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.i1,
+img{
+    width:250px;
+    height:250px;
+    border-radius:20px;
+    display:block;
+    margin: auto;
+    border:2px solid #4b554e;
+}
+
+.btn{
+    
+    font-family:"Rock Salt",cursive;
+    padding:12px 20px;
+    background:#2b332e;
+    color:#f2f4f1;
+    border:2px solid #59645c;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.btn-1{
+    
+    font-family:"Rock Salt",cursive;
+    padding:12px 20px;
+    background:#2b332e;
+    color:#f2f4f1;
+    border:2px solid #59645c;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{
+    background:#a8c7ad;
+    color:#172019;
+    transform: translateY(-6px);
+}
+
+.d2{
+    
+    justify-content:center;
+    gap:30px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.d2-activate{
+    display:flex;
+}
+
+.chose_div{
+    border:2px solid #424b45;
+    border-radius:20px;
+    padding:15px;
+    background:#222925;
+     margin:3px;
+    display:flex;
+    flex-direction:column;   
+    align-items:center;     
+}
+
+.chose_div:hover{
+    background:#2a342d;
+}
+h1{
+margin:20px 0 10px;
+}
+h2{
+    margin-bottom:20px;
+}
+h3{
+ margin:10px 0;
+}
+i{
+   font-size: 40px;
+    color: #a8c7ad;
+}
+.i3{
+    height:25px;
+    width:25px;
+}
+    </style>
+    <link rel="stylesheet" href="game-theme.css">
+</head>
+<body>
+    <div class="d1">
+      <img src="logo.ico">
+      <h1>🏆 VICTORY!</h1>
+      <lord-icon
+    src="https://cdn.lordicon.com/ufjtyzes.json"
+    trigger="loop"
+    delay="500"
+    stroke="bold"
+    style="width:100px;height:100px">
+</lord-icon>
+      <h1 id="current">Current Energy: 0</h1>
+      <h5>Play A New Match?</h5> 
+     
+      <a href="index.html">
+        <h5>click</h5>
+        <lord-icon
+    src="https://cdn.lordicon.com/jeuxydnh.json"
+    trigger="loop"
+    stroke="bold"
+    delay="500"
+    colors="primary:#242424,secondary:#000000"
+    style="width:50px;height:50px"
+class="i1">
+</lord-icon>
+      </a>
+    </div>
+</body>
+<script type="module">
+    
+    let winSound = new Audio("win-sound1.mp3");
+    winSound.loop = true;
+    winSound.volume = 1;
+   
+    winSound.play();
+    const current = document.getElementById("current");
+    let current1 = localStorage.getItem("energy") || 0;
+    current.textContent = `Current Energy: ${current1}`;
+</script>
+</html>

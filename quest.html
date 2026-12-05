@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Riña</title>
+<script src="https://cdn.lordicon.com/lordicon.js"></script>
+<link rel="icon" href="logo.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.ico">
+<style>
+    body{
+    background:#171b19;
+    color:#f2f4f1;
+    font-family:"Rock Salt",cursive;
+    text-align:center;
+}
+
+.d1{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.i1
+{
+    width:200px;
+    height:200px;
+    border-radius:20px;
+    display:block;
+    margin:10px auto;
+    border:2px solid #4b554e;
+}
+img{
+     width:200px;
+    height:200px;
+    border-radius:20px;
+    display:block;
+    margin:10px auto;
+    border:2px solid #4b554e;
+}
+.img1{
+    width:50px;
+    height:50px;
+    border-radius:20px;
+    display:block;
+    margin:10px auto;
+  
+}
+button{
+    font-family:"Rock Salt",cursive;
+    padding:12px 20px;
+    background:#2b332e;
+    color:#f2f4f1;
+    border:2px solid #59645c;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+    margin:3px;
+}
+
+button:hover{
+    background:#a8c7ad;
+    color:#172019;
+    transform: translateY(-6px);
+}
+
+.d2{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    gap:30px;
+}
+
+.d2-activate{
+    display:flex;
+    flex-direction: column;
+align-items: center;
+gap: 30px;
+}
+
+.chose_div{
+    border:2px solid #424b45;
+    border-radius:20px;
+    padding:15px;
+    background:#222925;
+     margin:3px;
+    display:flex;
+    flex-direction:column;   
+    align-items:center;
+      
+}
+
+.chose_div:hover{
+    background:#2a342d;
+}
+h1{
+    margin: 10px 0 5px;
+}
+
+h2{
+    margin: 10px 0;
+}
+
+h3 {
+margin: 5px 0;
+}
+h6 {
+    margin: 4px 0;
+}
+.popup {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(25,30,27,0.96);
+    color: #f2f4f1;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+    z-index: 9999;
+}
+
+.popup.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(10px);
+}
+.b,
+.a{
+    display:none;
+}
+#search {
+    width: min(500px, 90%);
+    height: 50px;
+    box-sizing: border-box;
+
+    display: block;
+    margin: 25px auto;
+
+    padding: 0 20px;
+
+    background: #202622;
+    color: #f2f4f1;
+
+    border: 2px solid #59645c;
+    border-radius: 18px;
+
+    font-family: "Rock Salt", cursive;
+    font-size: 16px;
+
+    outline: none;
+
+    transition: 0.25s ease;
+}
+
+#search::placeholder {
+    color: #a8b1aa;
+}
+</style>
+<link rel="stylesheet" href="game-theme.css">
+</head>
+    <div class="div1">
+        <div id="popup" class="popup"></div>
+        <h1>Side Quests</h1>
+      <a href="index.html">
+        
+        <lord-icon
+    src="https://cdn.lordicon.com/jeuxydnh.json"
+    trigger="loop"
+    stroke="bold"
+    delay="500"
+    colors="primary:#242424,secondary:#000000"
+    style="width:50px;height:50px"
+>
+</lord-icon>
+      </a>
+      <input placeholder="Search..." class="search" id="search"> 
+      <div class="chose_div" id="d1">
+        <h3>Win 10 Fights </h3>
+        <h6 id="text_1">Incomplete</h6>
+        <h5>10 Energy</h5>
+            <button  id="button_1" class="b">Claim</button>
+      </div>
+    </div>
+    <div class="chose_div" id="d2">
+        <h3>Win A Match With OLLY </h3>
+        <h6 id="text_2">Incomplete</h6>
+        <h5>20 Energy</h5>
+            <button  id="button_2" class="b">Claim</button>
+      </div>
+      <div class="chose_div" id="d3">
+        <h3>Have 50 ENergy</h3>
+        <h6 id="text_3">Incomplete</h6>
+        <h5>10 Energy</h5>
+            <button  id="button_3" class="b">Claim</button>
+      </div>
+      <div class="chose_div" id="d4">
+        <h3>Die 3 Times</h3>
+        <h6 id="text_4">Incomplete</h6>
+        <h5>5 Energy</h5>
+            <button  id="button_4" class="b">Claim</button>
+      </div>
+      <div class="chose_div" id="d5">
+        <h3>Win a fight in Morocco 1 Map</h3>
+        <h6 id="text_5">Incomplete</h6>
+        <h5>25 Energy</h5>
+            <button  id="button_5" class="b">Claim</button>
+      </div>
+      <div class="chose_div" id="d6">
+    <h3>WIN 22 Fights</h3>
+        <h6 id="text_6">Incomplete</h6>
+        <h5>22 Energy</h5>
+            <button  id="button_6" class="b">Claim</button>
+      </div>
+      <div class="chose_div" id="d7">
+    <h3>LOSE 7 Fights </h3>
+        <h6 id="text_7">Incomplete</h6>
+        <h5>5 Energy</h5>
+            <button  id="button_7" class="b">Claim</button>
+      </div>
+      <div class="chose_div" id="d8">
+    <h3>Defeat shadow_archer</h3>
+        <h6 id="text_8">Incomplete</h6>
+        <h5>15 Energy</h5>
+            <button  id="button_8" class="b">Claim</button>
+      </div>
+      <div class="chose_div" id="d9">
+        <h3>Win a fight in brasil 1 Map 3 times</h3>
+        <h6 id="text_9">Incomplete</h6>
+        <h5>25 Energy</h5>
+            <button  id="button_9" class="b">Claim</button>
+      </div>
+    </div>
+    <script src="quest.js" type="module"></script>
+    <script type="module">
+    
+    let bg1 = new Audio("./aura_celestial.mp3");
+    bg1.loop = true;
+    bg1.volume = 0.8;
+    
+
+    
+
+    bg1.play();
+</script>
+</body>
+
+</html>

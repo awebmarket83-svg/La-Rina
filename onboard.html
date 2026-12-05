@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Riña</title>
+    <link rel="icon" href="logo.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap" rel="stylesheet">
+
+    <style>
+        body{
+    background:#171b19;
+    color:#f2f4f1;
+    font-family:"Rock Salt",cursive;
+    text-align:center;
+    
+}
+
+.d1{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+    border-radius: 20px;
+    border:#4b554e;
+}
+
+.i1,
+img{
+    width:25px;
+    height:25px;
+    display:block;
+    margin:10px auto;
+    
+}
+
+.btn{
+    
+    font-family:"Rock Salt",cursive;
+    padding:12px 20px;
+    background:#2b332e;
+    color:#f2f4f1;
+    border:2px solid #59645c;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.btn-1{
+    
+    font-family:"Rock Salt",cursive;
+    padding:12px 20px;
+    background:#2b332e;
+    color:#f2f4f1;
+    border:2px solid #59645c;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{
+    background:#a8c7ad;
+    color:#172019;
+    transform: translateY(-6px);
+}
+
+.d2{
+    
+    justify-content:center;
+    gap:30px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.d2-activate{
+    display:flex;
+}
+
+.chose_div{
+    border:2px solid #424b45;
+    border-radius:20px;
+    padding:15px;
+    background:#222925;
+     margin:10px;
+    display:flex;
+    flex-direction:column;   
+    align-items:center;     
+}
+
+.chose_div:hover{
+    background:#2a342d;
+}
+h1{
+margin:20px 0 10px;
+font-family:"Rock Salt",cursive;
+}
+h2{
+    margin-bottom:20px;
+}
+h3{
+ margin:10px 0;
+}
+i{
+   font-size: 40px;
+    color: #a8c7ad;
+} 
+.popup {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(25,30,27,0.96);
+    color: #f2f4f1;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+    z-index: 9999;
+}
+
+.popup.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(10px);
+}
+.keySpan{
+    border: 2px solid #59645c;
+    padding-left:25px;
+    padding-right:25px;
+    border-radius: 20px;
+    background:#a8c7ad;
+    color:#172019;
+    opacity:0.7;
+}
+    </style>
+    <link rel="stylesheet" href="game-theme.css">
+</head>
+<body>
+    <div>
+        <div id="popup" class="popup"></div>
+        <a href="La Riña.html">
+            <button id="l1" class="btn">
+                Level Warm up
+            </button>
+        </a>
+        <a href="La Riña.html">
+           <button id="l2" class="btn">
+                Level Balanced challenge
+           </button>
+        </a>
+        <a href="La Riña.html">
+           <button id="l3" class="btn">
+                Level Fight to survive
+           </button>
+        </a>
+        <h1>MOVE → PUNCH → BLOCK → WIN</h1>
+        <h2>Move Left: <span class="keySpan">A</span></h2>
+        <h2>Move Right: <span class="keySpan">D</span></h2>
+        <h2>Punch/Attack: <span class="keySpan">J</span></h2>
+        <h2>Shield/Block: <span class="keySpan">K</span></h2>
+        
+        <a href="index.html">
+       <lord-icon
+    src="https://cdn.lordicon.com/jeuxydnh.json"
+    trigger="loop"
+
+delay="500"
+    stroke="bold"
+    colors="primary:#242424,secondary:#000000"
+    style="width:50px;height:50px"
+    class="i1">
+</lord-icon>
+      </a>
+    </div>
+
+<script type="module">
+    
+    let bg1 = new Audio("./aura_celestial.mp3");
+    bg1.loop = true;
+    bg1.volume = 0.8;
+
+    
+
+    
+
+    function selectLevel(event, level) {
+        event.preventDefault();
+        localStorage.setItem("level", level);
+        window.location.href = "La Riña.html";
+    }
+
+    document.getElementById("l1").addEventListener("click", event => selectLevel(event, 1));
+    document.getElementById("l2").addEventListener("click", event => selectLevel(event, 2));
+    document.getElementById("l3").addEventListener("click", event => selectLevel(event, 3));
+
+     </script>
+</body>
+</html>

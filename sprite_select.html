@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Riña</title>
+<script src="https://cdn.lordicon.com/lordicon.js"></script>
+<link rel="icon" href="logo.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.ico">
+<style>
+    body{
+    background:#171b19;
+    color:#f2f4f1;
+    font-family:"Rock Salt",cursive;
+    text-align:center;
+}
+
+.d1{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.i1
+{
+    width:200px;
+    height:200px;
+    border-radius:20px;
+    display:block;
+    margin:10px auto;
+    border:2px solid #4b554e;
+}
+img{
+     width:200px;
+    height:200px;
+    border-radius:20px;
+    display:block;
+    margin:10px auto;
+    border:2px solid #4b554e;
+}
+.img1{
+    width:50px;
+    height:50px;
+    border-radius:20px;
+    display:block;
+    margin:10px auto;
+  
+}
+button{
+    font-family:"Rock Salt",cursive;
+    padding:12px 20px;
+    background:#2b332e;
+    color:#f2f4f1;
+    border:2px solid #59645c;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+    margin:3px;
+}
+
+button:hover{
+    background:#a8c7ad;
+    color:#172019;
+    transform: translateY(-6px);
+}
+
+.d2{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    gap:30px;
+}
+
+.d2-activate{
+    display:flex;
+    flex-direction: column;
+align-items: center;
+gap: 30px;
+}
+
+.chose_div{
+    border:2px solid #424b45;
+    border-radius:20px;
+    padding:15px;
+    background:#222925;
+     margin:3px;
+    display:flex;
+    flex-direction:column;   
+    align-items:center;     
+}
+
+.chose_div:hover{
+    background:#2a342d;
+}
+h1{
+    margin: 10px 0 5px;
+}
+
+h2{
+    margin: 10px 0;
+}
+
+h3 {
+margin: 5px 0;
+}
+h6 {
+    margin: 4px 0;
+}
+.popup {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(25,30,27,0.96);
+    color: #f2f4f1;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+    z-index: 9999;
+}
+
+.popup.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(10px);
+}
+#search {
+    width: min(500px, 90%);
+    height: 50px;
+    box-sizing: border-box;
+
+    display: block;
+    margin: 25px auto;
+
+    padding: 0 20px;
+
+    background: #202622;
+    color: #f2f4f1;
+
+    border: 2px solid #59645c;
+    border-radius: 18px;
+
+    font-family: "Rock Salt", cursive;
+    font-size: 16px;
+
+    outline: none;
+
+    transition: 0.25s ease;
+}
+
+#search::placeholder {
+    color: #a8b1aa;
+}
+
+</style>
+<link rel="stylesheet" href="game-theme.css">
+</head>
+<body>
+    <div class="d1">
+        <div id="popup" class="popup"></div>
+     <img src="logo.ico" class="i1">
+     <h1>Welcome To La Riña</h1>
+     <img src="energy_bar.png" class="img1">
+     <h3 id="energy">Energy:0</h3>
+     <h2>Choose Your Character</h2>
+     <button id="ss">See options</button>
+     <input placeholder="Search..." class="search" id="search"> 
+    <div class="d2" id="d2"> 
+        <a href="La Riña.html">
+     
+      </a>
+      <div class="chose_div">
+      <img src="skello-p.png">
+      <h3>Giant Skello</h3>
+      <h6>Free</h6>
+      <h6>Speed: 5</h6>
+      <h6>
+          Damage Rate: 15
+      </h6>
+      <button id="s_chose_1">Choose</button>
+      <a href="index.html">
+     <button>play</button>
+      </a>
+      </div>
+      
+       <div class="chose_div">
+      <img src="soldier_p.png">
+      <h3>VE Soldier</h3>
+      <h6>Energy Required: 50</h6>
+      <h6>Speed: 3</h6>
+      
+      <h6>
+          Damage Rate: 18
+      </h6>
+      <button id="s_chose_2">Choose</button>
+      <a href="index.html">
+     <button>play</button>
+      </a>
+      </div>
+      <div class="chose_div">
+      <img src="olly_p.png">
+      <h3>OLLY</h3>
+      <h6>Energy Required: 25</h6>
+      <h6>Speed: 2 . 5</h6>
+      
+      <h6>
+          Damage Rate: 8
+      </h6>
+      <button id="s_chose_3">Choose</button>
+      <a href="index.html">
+     <button>play</button>
+      </a>
+      </div>
+      <div class="chose_div">
+      <img src="red_bobo-p.png">
+      <h3>Red Bobo</h3>
+      <h6>Energy Required: 125</h6>
+      <h6>Speed: 6</h6>
+      <h6>
+          Damage Rate: 16
+      </h6>
+      <button id="s_chose_4">Choose</button>
+      <a href="index.html">
+     <button>play</button>
+      </a>
+      </div>
+      <div class="chose_div">
+      <img src="bloody-goofy-p.png">
+      <h3>Goofy</h3>
+      <h6>Energy Required: 75</h6>
+      <h6>Speed: 2.5</h6>
+      <h6>
+          Damage Rate: 14
+      </h6>
+      <button id="s_chose_5">Choose</button>
+      <a href="index.html">
+     <button>play</button>
+      </a>
+      </div>
+    <div class="chose_div">
+      <img src="sprite/slome-p.png.png">
+      <h3>Slome</h3>
+      <h6>Energy Required: 70</h6>
+      <h6>Speed: 3.7</h6>
+      <h6>
+          Damage Rate: 13.9
+      </h6>
+      <button id="s_chose_6">Choose</button>
+      <a href="index.html">
+     <button>play</button>
+      </a>
+      </div>
+
+      <div class="chose_div">
+      <img src="sprite/shadow_archer-p.png">
+      <h3>shadow archer</h3>
+      <h6>Energy Required: 60</h6>
+      <h6>Speed: 3</h6>
+      <h6>
+          Damage Rate: 14
+      </h6>
+      <button id="s_chose_7">Choose</button>
+      <a href="index.html">
+     <button>play</button>
+      </a>
+      </div>
+       <div class="chose_div">
+      <img src="sprite/lenor-p.png">
+      <h3>lenor</h3>
+      <h6>Energy Required: 30</h6>
+      <h6>Speed: 4</h6>
+      <h6>
+          Damage Rate: 10
+      </h6>
+      <button id="s_chose_8">Choose</button>
+      <a href="index.html">
+     <button>play</button>
+      </a>
+      </div>
+      <div class="chose_div">
+      <img src="sprite/ratta-p.png">
+      <h3>Ratta</h3>
+      <h6>Energy Required: 100</h6>
+      <h6>Speed: 4</h6>
+      <h6>
+          Damage Rate: 16
+      </h6>
+      <button id="s_chose_9">Choose</button>
+      <a href="index.html">
+     <button>play</button>
+      </a>
+      </div>
+
+    </div>
+    </div>
+<script type="module" src="sprite_select.js"></script>
+<script type ="module">
+    
+    let bg1 = new Audio("./aura_celestial.mp3");
+    bg1.loop = true;
+    bg1.volume = 0.8;
+    
+   
+    bg1.play();
+</script>
+</body>
+</html>

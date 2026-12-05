@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Riña</title>
+    <link rel="icon" href="logo.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            color: #f7f2ff;
+            font-family: "Trebuchet MS", Arial, sans-serif;
+            text-align: center;
+        }
+
+        .onboarding {
+            width: min(100%, 980px);
+            margin: 0 auto;
+        }
+
+        .energy {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 22px;
+            padding: 8px 14px;
+            border: 1px solid #7656bd;
+            border-radius: 999px;
+            background: #1c1738;
+            color: #ffe66d;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: #45f3d0;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .onboarding h1 {
+            margin: 0;
+            color: #ffe66d;
+            font-family: "Rock Salt", cursive;
+            font-size: clamp(26px, 5vw, 42px);
+            line-height: 1.3;
+        }
+
+        .intro {
+            margin: 8px 0 20px;
+            color: #c1b8df;
+            font-size: 17px;
+        }
+
+        .quick-start {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 20px;
+            padding: 16px;
+            border: 1px solid #7656bd;
+            border-radius: 24px;
+            background: linear-gradient(145deg, rgb(40 32 75 / 96%), rgb(24 22 52 / 96%));
+            box-shadow: 0 16px 42px rgb(0 0 0 / 30%);
+            text-align: left;
+        }
+
+        .fighter-stage {
+            display: flex;
+            min-height: 320px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            border: 1px solid rgb(69 243 208 / 26%);
+            border-radius: 18px;
+            background:
+                radial-gradient(ellipse at 50% 80%, rgb(69 243 208 / 14%), transparent 58%),
+                #100d24;
+            text-align: center;
+        }
+
+        .stage-label {
+            align-self: flex-start;
+            color: #c1b8df;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+        }
+
+        #showcase {
+            display: block;
+            width: min(100%, 280px);
+            height: 190px;
+            margin: 8px auto 0;
+            image-rendering: pixelated;
+        }
+
+        .stage-caption {
+            margin: 2px 0 12px;
+            color: #c1b8df;
+            font-size: 13px;
+        }
+
+        .demo-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .demo-control {
+            min-height: 40px;
+            padding: 7px 10px;
+            border: 1px solid #7656bd;
+            border-radius: 12px;
+            color: #f7f2ff;
+            background: #28204b;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        .demo-control:hover,
+        .demo-control.is-active {
+            border-color: #45f3d0;
+            background: #35276d;
+        }
+
+        .lesson {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4px 8px;
+        }
+
+        .lesson h2 {
+            margin: 0;
+            color: #45f3d0;
+            font-size: 23px;
+        }
+
+        .lesson-copy {
+            margin: 6px 0 14px;
+            color: #c1b8df;
+            line-height: 1.5;
+        }
+
+        .controls-list {
+            display: grid;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .controls-list li {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-height: 46px;
+            padding: 6px 10px;
+            border: 1px solid rgb(118 86 189 / 55%);
+            border-radius: 13px;
+            background: rgb(16 13 36 / 55%);
+            font-weight: 700;
+        }
+
+        kbd {
+            display: inline-grid;
+            width: 40px;
+            height: 36px;
+            flex: 0 0 40px;
+            place-items: center;
+            border: 1px solid #ffe66d;
+            border-radius: 9px;
+            color: #17102d;
+            background: linear-gradient(135deg, #ffe66d, #ff5ca8);
+            font: 800 15px "Trebuchet MS", Arial, sans-serif;
+            box-shadow: 0 3px 0 #a63274;
+        }
+
+        .lesson-hint {
+            margin: 17px 0 0;
+            color: #c1b8df;
+            font-size: 13px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin: 0 0 18px;
+        }
+
+        .actions a {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: transform 160ms ease, filter 160ms ease;
+        }
+
+        .actions a:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+
+        .start-button {
+            border: 2px solid #45f3d0;
+            color: #11102a;
+            background: linear-gradient(135deg, #45f3d0, #68b8ff);
+            box-shadow: 0 4px 0 #147d91;
+        }
+
+        .skip-button {
+            border: 1px solid #8c6de0;
+            color: #f7f2ff;
+            background: #28204b;
+        }
+
+        .actions a:focus-visible,
+        .demo-control:focus-visible {
+            outline: 3px solid #ffe66d;
+            outline-offset: 3px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            clip-path: inset(50%);
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 18px 14px;
+            }
+
+            .intro {
+                font-size: 15px;
+            }
+
+            .quick-start {
+                grid-template-columns: 1fr;
+                gap: 14px;
+                padding: 12px;
+            }
+
+            .fighter-stage {
+                min-height: 290px;
+            }
+
+            .lesson {
+                padding: 10px 4px;
+            }
+
+            .lesson h2 {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .actions a {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="game-theme.css">
+</head>
+<body>
+    <main class="onboarding">
+        <p class="energy" id="en" aria-label="Current energy">Energy: 0</p>
+        <header>
+            <p class="eyebrow">LA RIÑA</p>
+            <h1>Step into the ring.</h1>
+            <p class="intro">Move in. Land a punch. Block when it counts.</p>
+        </header>
+
+        <nav class="actions" aria-label="Onboarding actions">
+            <a class="start-button" href="La Riña.html">Start match <span aria-hidden="true">&nbsp;→</span></a>
+            <a class="skip-button" href="La Riña.html">Skip tutorial <span class="sr-only"> and start a match</span></a>
+        </nav>
+
+        <section class="quick-start" aria-label="How to play">
+            <div class="fighter-stage">
+                <span class="stage-label">YOUR FIGHTER</span>
+                <canvas id="showcase" aria-label="Animated preview of your fighter"></canvas>
+                <p class="stage-caption">Try the moves</p>
+                
+            </div>
+
+            <div class="lesson">
+                <h2>Thats all you need</h2>
+                <p class="lesson-copy">Get close, attack, and defend. The rest is up to you</p>
+                <ul class="controls-list">
+                    <li><kbd>A</kbd><span>Move left</span></li>
+                    <li><kbd>D</kbd><span>Move right</span></li>
+                    <li><kbd>J</kbd><span>Punch</span></li>
+                    <li><kbd>K</kbd><span>Block</span></li>
+                </ul>
+                <p class="lesson-hint">Use the buttons or keyboard to try a move</p>
+            </div>
+        </section>
+    </main>
+
+<script type="module">
+    
+    let bg1 = new Audio("./aura_celestial.mp3");
+    bg1.loop = true;
+    bg1.volume = 0.8;
+
+    
+    window.addEventListener("click",()=>{
+        bg1.play()
+    })
+    
+    import { entity } from "./entity.js";
+
+import {
+    skello,
+    soldier,
+    olly,
+    red_bobo,
+    bloody_goofy,
+    lenor,
+    shadow_archer,
+    slome,
+    ratta
+} from "./charecter.js";
+     const en = document.getElementById("en")
+ export let energy2 = localStorage.getItem("energy")||0
+let selected_sprite = localStorage.getItem("character") || "skello"
+en.textContent = `Energy: ${energy2}`
+const characters = {
+    skello,
+    soldier1: soldier,
+    olly,
+    red_bobo,
+    bloody_goofy,
+    lenor,
+    shadow_archer,
+    slome,
+    ratta
+};
+
+const selectedCharacter = characters[selected_sprite] || skello;
+
+const showcase = document.getElementById("showcase");
+const ctx = showcase.getContext("2d");
+
+showcase.width = 220;
+showcase.height = 180;
+
+const showcasePlayer = new entity({
+    position: {
+        x: 0,
+        y: 0
+    },
+    health: selectedCharacter.health,
+    status: "normal",
+    animation_status: "idle",
+    Issave: false,
+    ...selectedCharacter
+});
+
+
+const activeControls = new Set();
+const controlButtons = document.querySelectorAll(".demo-control");
+
+function syncShowcaseAnimation() {
+    if (activeControls.has("KeyK")) {
+        showcasePlayer.animation_status = "shield";
+    } else if (activeControls.has("KeyA") || activeControls.has("KeyD")) {
+        showcasePlayer.animation_status = "run";
+    } else if (
+        showcasePlayer.animation_status !== "punch" &&
+        showcasePlayer.animation_status !== "punch1"
+    ) {
+        showcasePlayer.animation_status = "idle";
+    }
+}
+
+function pressControl(code) {
+    if (activeControls.has(code)) return;
+    activeControls.add(code);
+
+    if (code === "KeyA") showcasePlayer.facing = "left";
+    if (code === "KeyD") showcasePlayer.facing = "right";
+    if (code === "KeyJ") showcasePlayer.animation_status = "punch";
+    else syncShowcaseAnimation();
+
+    const button = document.querySelector(`[data-control="${code}"]`);
+    if (button) {
+        button.classList.add("is-active");
+        button.setAttribute("aria-pressed", "true");
+    }
+}
+
+function releaseControl(code) {
+    activeControls.delete(code);
+    const button = document.querySelector(`[data-control="${code}"]`);
+    if (button) {
+        button.classList.remove("is-active");
+        button.setAttribute("aria-pressed", "false");
+    }
+    syncShowcaseAnimation();
+}
+
+window.addEventListener("keydown", (e) => {
+    if (["KeyA", "KeyD", "KeyJ", "KeyK"].includes(e.code)) {
+        e.preventDefault();
+        if (!e.repeat) pressControl(e.code);
+    }
+    if (e.code === "Enter" && e.target.tagName !== "A" && e.target.tagName !== "BUTTON") {
+        window.location.href = "La Riña.html";
+    }
+    if (e.code === "Escape") {
+        window.location.href = "index.html";
+    }
+});
+
+window.addEventListener("keyup", (e) => releaseControl(e.code));
+window.addEventListener("blur", () => {
+    [...activeControls].forEach(releaseControl);
+});
+
+controlButtons.forEach((button) => {
+    const code = button.dataset.control;
+    button.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        button.setPointerCapture(e.pointerId);
+        pressControl(code);
+    });
+    button.addEventListener("pointerup", () => releaseControl(code));
+    button.addEventListener("pointercancel", () => releaseControl(code));
+    button.addEventListener("lostpointercapture", () => releaseControl(code));
+    button.addEventListener("click", (e) => {
+        if (e.detail === 0) {
+            pressControl(code);
+            window.setTimeout(() => releaseControl(code), 180);
+        }
+    });
+});
+
+function showcaseAnimate() {
+    ctx.clearRect(0, 0, showcase.width, showcase.height);
+
+    showcasePlayer.position.x =
+        (showcase.width - showcasePlayer.drawWidth) / 2;
+
+    showcasePlayer.position.y =
+        showcase.height - showcasePlayer.drawHeight;
+
+    showcasePlayer.draw(ctx);
+
+    requestAnimationFrame(showcaseAnimate);
+}
+
+showcaseAnimate();
+
+     </script>
+</body>
+</html>
